@@ -27,5 +27,13 @@ def montrer(paquet):
 
 
 if __name__ == "__main__":
+    import os
+    _n = os.environ.get("NOEUD")
+    if _n != "1":
+        raise SystemExit(
+            "Ce script doit tourner sur le nœud 1 (le serveur, là où vous écoutez).\n"
+            + (f"Vous êtes sur le nœud {_n}.\n" if _n else "Vous êtes dans le Codespace, pas sur un nœud.\n")
+            + "Ouvrez un terminal sur le nœud 1 :  make noeud N=1\n"
+            + "puis relancez :  python3 travail/ex2_http.py")
     print("Requêtes HTTP vers le port 80 (Ctrl+C pour arrêter)...")
     sniff(filter="tcp port 80", iface="eth0", prn=montrer, store=0)

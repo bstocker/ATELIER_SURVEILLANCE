@@ -26,7 +26,7 @@ print(next((v for v in vus if v), ''))
 ")
 [ -n "$attendu" ] && [ "$trouve" = "$attendu" ]; controle $? "le mot de passe ($attendu) passe en clair et se retrouve par le sniff"
 
-sur 2 python3 rattrapage/ex4_attaque.py >/dev/null &
+sur 2 env NOEUD=2 python3 rattrapage/ex4_attaque.py >/dev/null &
 alerte=$(sur 1 timeout 30 python3 -c "
 import sys; sys.path.insert(0, 'rattrapage')
 from scapy.all import sniff

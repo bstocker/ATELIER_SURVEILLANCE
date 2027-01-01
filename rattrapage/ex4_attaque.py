@@ -29,6 +29,14 @@ def fabriquer():
 
 
 if __name__ == "__main__":
+    import os
+    _n = os.environ.get("NOEUD")
+    if _n != "2":
+        raise SystemExit(
+            "Ce script doit tourner sur le nœud 2 (l'attaquant).\n"
+            + (f"Vous êtes sur le nœud {_n}.\n" if _n else "Vous êtes dans le Codespace, pas sur un nœud.\n")
+            + "Ouvrez un terminal sur le nœud 2 :  make noeud N=2\n"
+            + "puis relancez :  python3 travail/ex4_attaque.py")
     print(f"Envoi de {NOMBRE} paquets SYN vers {CIBLE}:80 (laboratoire isolé).")
     for _ in range(NOMBRE):
         send(fabriquer(), verbose=0)

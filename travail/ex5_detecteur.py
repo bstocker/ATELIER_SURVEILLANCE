@@ -46,6 +46,14 @@ def alerte(paquets, seuil=SEUIL):
 
 
 if __name__ == "__main__":
+    import os
+    _n = os.environ.get("NOEUD")
+    if _n != "1":
+        raise SystemExit(
+            "Ce script doit tourner sur le nœud 1 (le serveur, là où vous écoutez).\n"
+            + (f"Vous êtes sur le nœud {_n}.\n" if _n else "Vous êtes dans le Codespace, pas sur un nœud.\n")
+            + "Ouvrez un terminal sur le nœud 1 :  make noeud N=1\n"
+            + "puis relancez :  python3 travail/ex5_detecteur.py")
     if not isinstance(alerte([], 0), str):
         sys.exit("alerte doit renvoyer une chaîne de caractères (vide quand tout va bien).")
     print(f"Écoute du trafic TCP pendant {DUREE} s...")
