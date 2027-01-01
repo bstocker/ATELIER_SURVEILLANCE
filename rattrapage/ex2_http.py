@@ -1,0 +1,26 @@
+"""Exercice 2 : ne garder que les requêtes HTTP.
+
+L'écouteur de l'exercice 1 affichait tout. Ici, vous écrivez la règle qui reconnaît une requête HTTP :
+un paquet qui porte des données (couche Raw), transportées par TCP, à destination du port 80.
+
+Lancez-le sur le nœud 1, pendant que `make trafic` tourne :  python3 travail/ex2_http.py
+"""
+import logging
+
+logging.getLogger("scapy").setLevel(logging.ERROR)
+from scapy.all import Raw, TCP, sniff  # noqa: E402
+
+
+def est_http(paquet):
+    """Renvoie True si le paquet est une requête HTTP (données en clair vers le port 80), sinon False."""
+    return paquet.haslayer(Raw) and paquet.haslayer(TCP) and paquet[TCP].dport == 80
+
+
+def montrer(paquet):
+    if est_http(paquet):
+        print(paquet[Raw].load.decode(errors="ignore").splitlines()[0])
+
+
+if __name__ == "__main__":
+    print("Requêtes HTTP vers le port 80 (Ctrl+C pour arrêter)...")
+    sniff(filter="tcp port 80", iface="eth0", prn=montrer, store=0)

@@ -1,0 +1,12 @@
+# Exercice 1 : observer le trafic du serveur en clair
+# Répondez après les deux-points, d'après ce que vous voyez à l'écoute du trafic.
+
+# Question 1. Le trafic HTTP que vous voyez passer est-il lisible en clair ? Répondez oui ou non.
+en_clair: ""
+
+# Question 2. Sur quel port votre serveur Web écoute-t-il ? (un nombre)
+# Exemple d'écriture : 22
+port: null
+
+# Question 3. En écoutant assez longtemps, avez-vous vu passer un champ « password= » ? Répondez oui ou non.
+password_visible: ""

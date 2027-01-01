@@ -1,0 +1,5 @@
+{
+  "workbench.editorAssociations": {
+    "**/livrables/*.md": "vscode.markdown.preview.editor"
+  }
+}

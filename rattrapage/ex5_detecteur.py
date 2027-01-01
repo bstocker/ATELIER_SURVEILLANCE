@@ -1,0 +1,60 @@
+"""Exercice 5, livrable n° 3 : détecter l'attaque par un seuil global.
+
+Compter les SYN par adresse source (fonction compter, déjà écrite) ne suffit pas : l'attaquant change
+d'adresse à chaque paquet, donc chaque adresse reste discrète. La parade : compter TOUS les SYN ensemble,
+et donner l'alerte si leur nombre dépasse un seuil. C'est la fonction alerte, à vous de l'écrire.
+
+Sur le nœud 1, pendant qu'une attaque tourne (exercice 4) :  python3 travail/ex5_detecteur.py
+Copiez l'alerte dans le canal général de ce Discord, avec une capture d'écran.
+"""
+import json
+import logging
+import sys
+from collections import Counter
+from pathlib import Path
+
+logging.getLogger("scapy").setLevel(logging.ERROR)
+from scapy.all import IP, TCP, sniff  # noqa: E402
+
+DUREE = 20     # durée d'écoute, en secondes
+SEUIL = 100    # au-delà de ce nombre total de SYN, on donne l'alerte
+
+
+def est_syn(paquet):
+    """Déjà écrit. True si le paquet est un SYN seul : un début de connexion, sans ACK."""
+    return paquet.haslayer(TCP) and paquet.haslayer(IP) and paquet[TCP].flags == "S"
+
+
+def compter(paquets):
+    """Déjà écrit. Pour chaque adresse IP source, le nombre de paquets SYN qu'elle a envoyés."""
+    compteur = Counter()
+    for paquet in paquets:
+        if est_syn(paquet):
+            compteur[paquet[IP].src] += 1
+    return compteur
+
+
+def alerte(paquets, seuil=SEUIL):
+    """À COMPLÉTER. Détection par seuil GLOBAL : on compte tous les SYN ensemble, sans distinguer les sources.
+    Renvoie un message commençant par "ALERTE" si le total dépasse le seuil, sinon une chaîne vide "".
+    """
+    total = sum(1 for paquet in paquets if est_syn(paquet))
+    if total > seuil:
+        return f"ALERTE : {total} paquets SYN reçus (seuil {seuil}). Le serveur est probablement attaqué."
+    return ""
+
+
+if __name__ == "__main__":
+    if not isinstance(alerte([], 0), str):
+        sys.exit("alerte doit renvoyer une chaîne de caractères (vide quand tout va bien).")
+    print(f"Écoute du trafic TCP pendant {DUREE} s...")
+    paquets = sniff(filter="tcp", iface="eth0", timeout=DUREE, store=1)
+    compteur = compter(paquets)
+    for ip, n in compteur.most_common(10):
+        print(f"  {ip} : {n} paquets SYN")
+    total = sum(compteur.values())
+    message = alerte(paquets)
+    print(message or f"Trafic normal : {total} paquets SYN au total.")
+    rapport = Path(__file__).resolve().parent.parent / "livrables" / "detection.json"
+    rapport.write_text(json.dumps({"compteur": dict(compteur), "total": total, "alerte": message}, indent=2) + "\n", encoding="utf-8")
+    print("Rapport écrit dans livrables/detection.json")

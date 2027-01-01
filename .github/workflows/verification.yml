@@ -1,0 +1,21 @@
+name: Vérification de l'atelier
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # pour reconnaître les exercices pas encore commencés
+      - name: Installer les bibliothèques de vérification
+        run: python3 -m pip install --quiet --break-system-packages pyyaml scapy==2.8.0
+      - name: Dépôt d'un étudiant, make check
+        if: ${{ !github.event.repository.is_template }}
+        run: python3 outils/verifier.py --ci
+      - name: Dépôt modèle du formateur, make tester
+        if: ${{ github.event.repository.is_template }}
+        run: python3 outils/tester.py

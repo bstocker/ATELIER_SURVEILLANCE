@@ -1,0 +1,5 @@
+# Réglages du terminal d'un nœud : une invite qui dit où l'on est, et des fichiers modifiables par tous.
+umask 0000
+export PYTHONDONTWRITEBYTECODE=1
+PS1='\[\e[1;3'"$((NOEUD + 1))"'m\][nœud '"$NOEUD"']\[\e[0m\] \W # '
+echo "Vous êtes sur le nœud $NOEUD. Tapez exit pour en sortir."
