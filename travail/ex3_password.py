@@ -25,9 +25,11 @@ def extraire(paquet, mot=CHERCHE):
     # À COMPLÉTER. Le premier cas vous est donné : si la clé n'est pas là, il n'y a rien à renvoyer.
     if cle not in contenu:
         return None
-    # À vous : récupérez ce qui suit « password= », puis coupez avant le premier « & » ou la première espace.
-    # Indice : contenu.split(cle, 1)[1] donne tout ce qui suit la clé ; .split("&")[0] enlève la suite ;
-    #          .split()[0] enlève ce qui vient après une espace. Renvoyez ce résultat à la place de None.
+    apres = contenu.split(cle, 1)[1]   # déjà écrit : tout ce qui suit « password= »
+    # À COMPLÉTER : sur « apres », coupez d'abord avant le premier « & », puis avant la première espace,
+    #               et renvoyez le résultat (remplacez None).
+    #   - couper avant le premier « & » se fait avec .split("&")[0]
+    #   - couper avant la première espace se fait avec .split()[0]
     return None
 
 

@@ -13,12 +13,12 @@ from scapy.all import Raw, TCP, sniff  # noqa: E402
 
 def est_http(paquet):
     """Renvoie True si le paquet est une requête HTTP (données en clair vers le port 80), sinon False."""
-    # À COMPLÉTER. Le paquet doit réunir trois conditions :
-    #   - il porte des données : paquet.haslayer(Raw)
-    #   - elles voyagent en TCP : paquet.haslayer(TCP)
-    #   - le port de destination est 80 : paquet[TCP].dport == 80
-    # Écrivez ces trois conditions reliées par « and », à la place de None.
-    return None
+    # La réponse réunit trois conditions, reliées par « and ». La première est écrite ci-dessous.
+    # À COMPLÉTER : ajoutez les deux autres sur le même modèle, à la suite du « and ».
+    #   1. le paquet porte des données          (déjà écrit)
+    #   2. ces données voyagent en TCP          (à ajouter)
+    #   3. le port de destination vaut 80       (à ajouter : le port de destination s'écrit paquet[TCP].dport)
+    return paquet.haslayer(Raw)
 
 
 def montrer(paquet):

@@ -20,11 +20,13 @@ def est_syn(paquet):
 
 
 def sources_syn(paquets):
-    """À COMPLÉTER. Renvoie l'ensemble (set) des adresses IP source qui ont envoyé au moins un SYN.
-
-    Indice : partez d'un ensemble vide ; pour chaque paquet SYN, ajoutez-y paquet[IP].src."""
-    # À COMPLÉTER : remplacez set() par votre ensemble construit à partir des paquets.
-    return set()
+    """À COMPLÉTER. Renvoie l'ensemble (set) des adresses IP source qui ont envoyé au moins un SYN."""
+    sources = set()   # déjà écrit : l'ensemble, vide au départ
+    # À COMPLÉTER : parcourez les paquets ; pour chacun qui est un SYN (est_syn le dit),
+    #               ajoutez son adresse source à l'ensemble « sources ».
+    #   - ajouter une valeur à un ensemble se fait avec sources.add(...)
+    #   - l'adresse source d'un paquet s'écrit paquet[IP].src
+    return sources
 
 
 # Combien d'adresses différentes attaquent ? (lisez le nombre affiché par le script)

@@ -62,7 +62,13 @@ if __name__ == "__main__":
         print(f"  {ip} : {n} paquets SYN")
     total = sum(compteur.values())
     message = alerte(paquets)
-    print(message or f"Trafic normal : {total} paquets SYN au total.")
+    if message:
+        print(message)
+    elif total > SEUIL:
+        print(f"{total} paquets SYN au total, au-dessus du seuil de {SEUIL}, mais alerte n'a rien renvoyé.")
+        print("Votre fonction alerte n'est sans doute pas terminée : complétez-la, puis relancez.")
+    else:
+        print(f"Trafic normal : {total} paquets SYN au total.")
     rapport = Path(__file__).resolve().parent.parent / "livrables" / "detection.json"
     rapport.write_text(json.dumps({"compteur": dict(compteur), "total": total, "alerte": message}, indent=2) + "\n", encoding="utf-8")
     print("Rapport écrit dans livrables/detection.json")

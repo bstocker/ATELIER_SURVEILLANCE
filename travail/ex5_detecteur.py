@@ -38,11 +38,13 @@ def alerte(paquets, seuil=SEUIL):
     """À COMPLÉTER. Détection par seuil GLOBAL : on compte tous les SYN ensemble, sans distinguer les sources.
     Renvoie un message commençant par "ALERTE" si le total dépasse le seuil, sinon une chaîne vide "".
     """
-    # À COMPLÉTER :
-    #   1. comptez le nombre TOTAL de paquets SYN (est_syn vous dit si un paquet en est un)
-    #   2. si ce total est strictement supérieur à seuil, renvoyez un message commençant par "ALERTE"
-    #   3. sinon, renvoyez "" (la chaîne vide)
-    return ""
+    total = sum(1 for paquet in paquets if est_syn(paquet))   # déjà écrit : le nombre TOTAL de SYN
+    # À COMPLÉTER : le test est écrit. Quand le total dépasse le seuil, il faut renvoyer un message
+    #               d'alerte (remplacez le "" juste en dessous). Il doit commencer par "ALERTE" et
+    #               peut dire combien de SYN ont été reçus, et que le serveur est probablement attaqué.
+    if total > seuil:
+        return ""   # ← remplacez ce "" par votre message, commençant par "ALERTE"
+    return ""       # en dessous du seuil : rien à signaler, on renvoie une chaîne vide
 
 
 if __name__ == "__main__":
@@ -63,7 +65,13 @@ if __name__ == "__main__":
         print(f"  {ip} : {n} paquets SYN")
     total = sum(compteur.values())
     message = alerte(paquets)
-    print(message or f"Trafic normal : {total} paquets SYN au total.")
+    if message:
+        print(message)
+    elif total > SEUIL:
+        print(f"{total} paquets SYN au total, au-dessus du seuil de {SEUIL}, mais alerte n'a rien renvoyé.")
+        print("Votre fonction alerte n'est sans doute pas terminée : complétez-la, puis relancez.")
+    else:
+        print(f"Trafic normal : {total} paquets SYN au total.")
     rapport = Path(__file__).resolve().parent.parent / "livrables" / "detection.json"
     rapport.write_text(json.dumps({"compteur": dict(compteur), "total": total, "alerte": message}, indent=2) + "\n", encoding="utf-8")
     print("Rapport écrit dans livrables/detection.json")
