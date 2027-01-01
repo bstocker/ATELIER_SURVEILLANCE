@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Panier — Maison Tilvert</title></head>
+<body>
+  <h1>Votre panier</h1>
+  <p>Votre panier est prêt. Passez commande quand vous voulez.</p>
+  <p><a href="/produits">Continuer mes achats</a></p>
+</body></html>

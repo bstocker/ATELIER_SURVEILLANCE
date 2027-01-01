@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>Le laboratoire : trois nœuds et une passerelle reliés par un commutateur, dans le Codespace</title>
+<rect x="0" y="0" width="1000" height="690" rx="10" fill="#FFFFFF" stroke="none"/>
+<rect x="380" y="14" width="240" height="46" rx="10" fill="#FFFFFF" stroke="#5B666C" stroke-width="2"/>
+<text x="500" y="43" font-size="17" fill="#5B666C" font-weight="700" text-anchor="middle">Internet</text>
+<line x1="500" y1="60" x2="500" y2="92" stroke="#5B666C" stroke-width="3"/>
+<rect x="20" y="92" width="960" height="580" rx="10" fill="#FFFFFF" stroke="#062C3A" stroke-width="3"/>
+<text x="44" y="124" font-size="19" fill="#062C3A" font-weight="700" text-anchor="start">Votre Codespace</text>
+<text x="44" y="147" font-size="15" fill="#5B666C" font-weight="400" text-anchor="start">Ici, vous tapez les commandes make et git.</text>
+<text x="956" y="124" font-size="15" fill="#5B666C" font-weight="400" text-anchor="end">Terminal sans [nœud …]</text>
+<rect x="44" y="170" width="912" height="480" rx="10" fill="#E6F1F3" stroke="#00A4A6" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="66" y="200" font-size="18" fill="#00617E" font-weight="700" text-anchor="start">Le laboratoire : réseau 10.0.45.0/24</text>
+<text x="66" y="222" font-size="15" fill="#C8102E" font-weight="700" text-anchor="start">Isolé : aucun accès à Internet.</text>
+<line x1="201" y1="362" x2="420" y2="420" stroke="#00617E" stroke-width="3"/>
+<line x1="799" y1="362" x2="580" y2="420" stroke="#00617E" stroke-width="3"/>
+<line x1="201" y1="506" x2="420" y2="452" stroke="#00617E" stroke-width="3"/>
+<line x1="500" y1="340" x2="500" y2="404" stroke="#00617E" stroke-width="3"/>
+<rect x="400" y="404" width="200" height="64" rx="10" fill="#062C3A" stroke="none"/>
+<text x="500" y="431" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">Commutateur</text>
+<text x="500" y="452" font-size="13" fill="#FFFFFF" font-weight="400" text-anchor="middle">relie toutes les machines</text>
+<rect x="393" y="250" width="214" height="90" rx="10" fill="#FFFFFF" stroke="#00617E" stroke-width="2"/>
+<text x="500" y="288" font-size="17" fill="#062C3A" font-weight="700" text-anchor="middle">Passerelle</text>
+<text x="500" y="314" font-size="17" fill="#062C3A" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">10.0.45.1</text>
+<rect x="66" y="236" width="270" height="128" rx="10" fill="#00A4A6" stroke="none"/>
+<text x="201" y="263" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">Nœud 1</text>
+<text x="201" y="284" font-size="14" fill="#FFFFFF" font-weight="400" text-anchor="middle">le serveur Web, votre poste</text>
+<text x="201" y="316" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">10.0.45.4</text>
+<text x="201" y="344" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">make noeud N=1</text>
+<rect x="664" y="236" width="270" height="128" rx="10" fill="#C8102E" stroke="none"/>
+<text x="799" y="263" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">Nœud 2</text>
+<text x="799" y="284" font-size="14" fill="#FFFFFF" font-weight="400" text-anchor="middle">l'attaquant</text>
+<text x="799" y="316" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">10.0.45.5</text>
+<text x="799" y="344" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">make noeud N=2</text>
+<rect x="66" y="506" width="270" height="128" rx="10" fill="#00617E" stroke="none"/>
+<text x="201" y="533" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">Nœud 3</text>
+<text x="201" y="554" font-size="14" fill="#FFFFFF" font-weight="400" text-anchor="middle">les visiteurs du site</text>
+<text x="201" y="586" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">10.0.45.6</text>
+<rect x="664" y="506" width="270" height="128" rx="10" fill="#FFFFFF" stroke="#5B666C" stroke-width="2"/>
+<text x="684" y="534" font-size="15" fill="#062C3A" font-weight="700" text-anchor="start">Les flux dans le labo</text>
+<text x="684" y="562" font-size="13" fill="#00617E" font-weight="700" text-anchor="start">Visites + mot de passe</text>
+<text x="684" y="580" font-size="13" fill="#5B666C" font-weight="400" text-anchor="start">nœud 3  →  nœud 1 (séq. 4)</text>
+<text x="684" y="606" font-size="13" fill="#C8102E" font-weight="700" text-anchor="start">Inondation SYN</text>
+<text x="684" y="624" font-size="13" fill="#5B666C" font-weight="400" text-anchor="start">nœud 2  →  nœud 1 (séq. 5)</text>
+</svg>

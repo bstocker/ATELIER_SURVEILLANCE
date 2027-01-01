@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Connexion — Maison Tilvert</title></head>
+<body>
+  <h1>Connexion</h1>
+  <p>Entrez vos identifiants pour accéder au portail interne.</p>
+  <form action="/connexion" method="get">
+    <label>Utilisateur <input name="utilisateur"></label>
+    <label>Mot de passe <input name="password" type="password"></label>
+    <button>Entrer</button>
+  </form>
+</body></html>
